@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation';
 import { LOGIN_PATH, PUBLIC_PATHS } from '@/constants';
 import { useGetUserRoleQuery } from '@/apis';
 import { notFound } from 'next/navigation';
-import { isRouteAllowed } from '@/utils';
 
 export const RouteGuard = ({ children }: { children: React.ReactNode }) => {
   const router = useRouter();

@@ -7,7 +7,7 @@ import { Cog, ChevronRight, LogOut } from 'lucide-react';
 import { logout, useGetUser } from '@/apis';
 import { LOGIN_PATH } from '@/constants';
 import { isBangla } from '@/utils';
-import { AppImage } from '@/components/common';
+import Image from 'next/image';
 import {
   Sheet,
   SheetContent,
@@ -56,8 +56,9 @@ export const ProfileDrawerOne: React.FC = () => {
       <SheetTrigger asChild>
         <button className='bg-background-200 hover:bg-background-300 dark:bg-background-dark-200 dark:hover:bg-background-dark-300 flex items-center space-x-1 rounded-full p-1 transition-colors duration-200'>
           {data?.imageUrl ? (
-            <AppImage
-              src={`${data?.imageUrl}`}
+            <Image
+              src={data?.imageUrl}
+              alt='User image'
               height={32}
               width={32}
               className='h-[24px] w-[24px] rounded-full object-cover md:h-[32px] md:w-[32px] lg:h-[40px] lg:w-[40px]'

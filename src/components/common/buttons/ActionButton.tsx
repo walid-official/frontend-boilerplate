@@ -41,15 +41,19 @@ export const ActionButton: React.FC<ActionButtonProps> & {
 } = ({ children, onClick, disabled, size = 'sm', tooltip }) => {
   return (
     <>
-      {React.Children.map(children, (child, index) =>
-        React.cloneElement(child as React.ReactElement, {
-          onClick,
-          disabled,
-          size,
-          tooltip,
-          key: index,
-        })
-      )}
+      {React.Children.map(children, (child, index) => {
+        if (React.isValidElement(child)) {
+          return React.cloneElement(child, {
+            ...(onClick !== undefined ? { onClick } : {}),
+            ...(disabled !== undefined ? { disabled } : {}),
+            ...(size !== undefined ? { size } : {}),
+            ...(tooltip !== undefined ? { tooltip } : {}),
+            key: index,
+          });
+        }
+        return child;
+      })}
+    
     </>
   );
 };

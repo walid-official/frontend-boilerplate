@@ -9,7 +9,7 @@ import {
   useIsLoggedInQuery,
   useUpdateNotification,
 } from '@/apis';
-import { useSocket } from '@/contexts';
+// import { useSocket } from '@/contexts';
 import { INotification } from '@/interfaces';
 import { NotificationButton } from './NotificationButton';
 import dayjs from 'dayjs';
@@ -38,7 +38,7 @@ export const NotificationBar: React.FC = () => {
     await refetchCount();
   };
 
-  const { socket } = useSocket();
+  // const { socket } = useSocket();
   const pathname = usePathname();
   const audioRef = useRef<HTMLAudioElement>(null);
 
@@ -49,21 +49,21 @@ export const NotificationBar: React.FC = () => {
     asyncRefetch();
   }, [pathname, refetch]);
 
-  useEffect(() => {
-    if (socket) {
-      socket.on('message', async (message: string) => {
-        console.log('Received message:', message);
-        await refetch();
-        if (audioRef.current) {
-          audioRef.current.play();
-        }
-      });
+  // useEffect(() => {
+  //   if (socket) {
+  //     socket.on('message', async (message: string) => {
+  //       console.log('Received message:', message);
+  //       await refetch();
+  //       if (audioRef.current) {
+  //         audioRef.current.play();
+  //       }
+  //     });
 
-      return () => {
-        socket.off('message');
-      };
-    }
-  }, [socket, refetch]);
+  //     return () => {
+  //       socket.off('message');
+  //     };
+  //   }
+  // }, [socket, refetch]);
 
   const renderNotifications = (filter: string) => {
     if (!data || data.count === 0) {

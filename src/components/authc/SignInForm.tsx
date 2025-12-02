@@ -24,7 +24,7 @@ import { handleErrorToast } from '@/utils';
 import { useIsLoggedInQuery, useSigninUser } from '@/apis';
 
 import { Mail, Lock, Eye, EyeOff, Sparkles } from 'lucide-react';
-import { FcGoogle } from 'react-icons/fc';
+import { FcGoogle } from 'react-icons/fc'; 
 
 const signInSchema = z.object({
   email: z.string().email('Invalid email address'),

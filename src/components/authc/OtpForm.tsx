@@ -242,8 +242,8 @@ export const OTPForm: React.FC<Props> = ({ email, isVerifyOnly }) => {
                             focus:bg-white/50 focus:border-teal-200 focus:shadow-lg
                             transition-all
                           "
-                          value={field.value[index] || ''}
-                          onChange={(e) => handleInputChange(e, index, field.value)}
+                          value={field.value?.[index] || ''}
+                          onChange={(e) => handleInputChange(e, index, field.value ?? '')}
                           onKeyDown={(e) => handleKeyDown(e, index + 1)}
                           onPaste={handlePaste}
                           autoFocus={index === 0}

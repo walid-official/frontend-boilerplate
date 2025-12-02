@@ -1,4 +1,5 @@
 export interface IUser {
+  imageUrl: any;
   id: string; // or number, depending on your DB
   name: string;
   email: string;
