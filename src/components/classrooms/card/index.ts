@@ -1,0 +1,1 @@
+export {ClassRoomCard} from './ClassRoomCard';

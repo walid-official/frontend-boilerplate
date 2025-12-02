@@ -1,0 +1,1 @@
+export {CardSchools} from "./CardSchools"

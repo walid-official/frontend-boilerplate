@@ -1,0 +1,6 @@
+// keys.ts
+export const GET_ALL_SCHOOLS = 'GET_ALL_SCHOOLS';
+export const GET_SINGLE_SCHOOL = 'GET_SINGLE_SCHOOL';
+export const SCHOOL_CREATION = 'SCHOOL_CREATION';
+export const SCHOOL_UPDATE = 'SCHOOL_UPDATE';
+export const SCHOOL_DELETE = 'SCHOOL_DELETE';

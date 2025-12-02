@@ -1,0 +1,1 @@
+export { MySchool } from './MySchool';
